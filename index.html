@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAGYK TV — Grimoire des Commandes</title>
+<meta name="description" content="Toutes les commandes du chat MagykTV. La Magyk Family is watching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --magyk: #ff8c1a;
+  --magyk-glow: rgba(255, 140, 26, 0.18);
+  --magyk-deep: #c4660d;
+  --magyk-light: #ffb366;
+  --bg-void: #08070b;
+  --bg-deep: #0e0d12;
+  --bg-card: #16151c;
+  --bg-card-hover: #1d1c25;
+  --bg-elevate: #221f2a;
+  --border-subtle: #25232e;
+  --border-glow: #2f2c3a;
+  --text-primary: #f5f1ea;
+  --text-secondary: #b5afa3;
+  --text-muted: #6f6a5f;
+  --tier-public: #7dd87e;
+  --tier-vip: #c084fc;
+  --tier-mod: #f5b942;
+  --tier-streamer: #ec5c5c;
+  --shadow-soft: 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,140,26,0.12), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(255,140,26,0.08), transparent 60%);
+  z-index: -2;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.header {
+  position: relative;
+  padding: 80px 24px 56px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.header::before, .header::after {
+  content: '⟨';
+  position: absolute;
+  top: 50%;
+  font-size: 14rem;
+  color: var(--magyk);
+  opacity: 0.05;
+  font-family: 'Cormorant Garamond', serif;
+  transform: translateY(-50%);
+}
+.header::before { left: -2rem; }
+.header::after { content: '⟩'; right: -2rem; }
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  font-weight: 700;
+  color: var(--magyk);
+  text-transform: uppercase;
+}
+
+.brand-mark::before, .brand-mark::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--magyk), transparent);
+}
+
+/* no mod badge in public */
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+h1 .alt {
+  display: block;
+  font-style: normal;
+  background: linear-gradient(135deg, var(--magyk-light) 0%, var(--magyk) 50%, var(--magyk-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin: 0 auto 36px;
+}
+
+.stats {
+  display: inline-flex;
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  background: rgba(22, 21, 28, 0.5);
+  backdrop-filter: blur(12px);
+  padding: 4px;
+}
+
+.stat {
+  padding: 10px 22px;
+  position: relative;
+}
+
+.stat:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 1px;
+  background: var(--border-subtle);
+}
+
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--magyk);
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  display: block;
+  margin-top: 2px;
+}
+
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.search-panel {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, var(--bg-void) 0%, var(--bg-void) 70%, transparent 100%);
+  padding: 24px 0 16px;
+  margin: -24px -8px 32px;
+}
+
+.search-wrap {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto 16px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 24px 16px 56px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.search-input:focus {
+  border-color: var(--magyk);
+  box-shadow: 0 0 0 4px var(--magyk-glow);
+  background: var(--bg-elevate);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pill {
+  padding: 8px 14px;
+  background: rgba(22, 21, 28, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill:hover:not(.active) {
+  background: var(--bg-elevate);
+  color: var(--text-primary);
+  border-color: var(--border-glow);
+}
+
+.pill.active {
+  background: var(--magyk);
+  color: var(--bg-void);
+  border-color: var(--magyk);
+  font-weight: 700;
+  box-shadow: 0 4px 16px var(--magyk-glow);
+}
+
+.pill .count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  opacity: 0.7;
+  font-weight: 600;
+}
+
+.results-info {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+.results-info strong {
+  color: var(--magyk);
+  font-weight: 700;
+}
+
+.category-section {
+  margin-bottom: 48px;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.category-emoji {
+  font-size: 1.5rem;
+}
+
+.category-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.category-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: auto;
+  letter-spacing: 0.05em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 20px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-glow), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--magyk);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--magyk-glow);
+}
+
+.card:hover::before { opacity: 1; }
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cmd-trigger {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--magyk);
+  word-break: break-word;
+}
+
+.cmd-perm {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.perm-public { background: rgba(125, 216, 126, 0.12); color: var(--tier-public); border: 1px solid rgba(125, 216, 126, 0.25); }
+.perm-vip { background: rgba(192, 132, 252, 0.12); color: var(--tier-vip); border: 1px solid rgba(192, 132, 252, 0.25); }
+.perm-mod { background: rgba(245, 185, 66, 0.12); color: var(--tier-mod); border: 1px solid rgba(245, 185, 66, 0.25); }
+.perm-streamer { background: rgba(236, 92, 92, 0.12); color: var(--tier-streamer); border: 1px solid rgba(236, 92, 92, 0.25); }
+
+.cmd-description {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.cmd-description strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.cmd-description code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  padding: 1px 6px;
+  background: var(--bg-elevate);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--magyk-light);
+}
+
+.cmd-aliases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cmd-alias {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--bg-elevate);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--text-secondary);
+}
+
+.no-results {
+  text-align: center;
+  padding: 80px 16px;
+  color: var(--text-muted);
+}
+
+.no-results .symbol {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 6rem;
+  font-style: italic;
+  color: var(--magyk);
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.no-results p {
+  margin-top: 16px;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+}
+
+footer {
+  padding: 60px 24px 40px;
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 80px;
+}
+
+.footer-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--magyk);
+  margin-bottom: 8px;
+}
+
+.footer-text {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.footer-text a {
+  color: var(--magyk);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--magyk);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card { animation: fadeUp 0.3s ease backwards; }
+
+::selection { background: var(--magyk); color: var(--bg-void); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--border-glow); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--magyk-deep); }
+
+@media (max-width: 700px) {
+  .header { padding: 56px 16px 40px; }
+  main { padding: 24px 16px 60px; }
+  .grid { grid-template-columns: 1fr; gap: 10px; }
+  .pills { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .pills::-webkit-scrollbar { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand-mark">🧡 La Magyk Family</div>
+    
+    <h1>Grimoire des<br><span class="alt">Commandes</span></h1>
+    <p class="tagline">Toutes les incantations du chat MagykTV. Tape-les en stream pour les invoquer.</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-value" id="stat-total">—</span>
+        <span class="stat-label">Sorts</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="stat-cats">—</span>
+        <span class="stat-label">Écoles</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">7j/7</span>
+        <span class="stat-label">Toujours</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="search-panel">
+    <div class="search-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <input type="text" class="search-input" id="search" placeholder="Cherche un sort... (gamble, payday, sr...)" autocomplete="off">
+    </div>
+    <div class="pills" id="pills"></div>
+  </div>
+
+  <div class="results-info" id="results-info"></div>
+  <div id="categories-container"></div>
+  <div class="no-results" id="no-results" style="display:none;">
+    <div class="symbol">∅</div>
+    <p>Aucun sort ne correspond à ta recherche.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-mark">🧡 Magyk Family</div>
+  <div class="footer-text">
+    Grimoire maintenu pour la communauté.<br>
+    <a href="https://twitch.tv/magyktv" target="_blank">twitch.tv/magyktv</a>
+    &nbsp;·&nbsp;
+    <a href="https://discord.com/invite/PaCf3uczXJ" target="_blank">Discord</a>
+  </div>
+</footer>
+
+<script>
+const COMMANDS = [{"trigger":"!po","aliases":["!points","!solde","!fric","!denier","!deniers"],"description":"Affiche ton solde de PO actuel.","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":1},{"trigger":"!gamble","aliases":["!roulette"],"description":"Mise tes PO et tente le coup. Tu gagnes ou tu perds. **Pas de max** — vise le tout pour le tout avec `!gamble all`.","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":2},{"trigger":"!gratte","aliases":["!scratchCard","!buyScratchCards","!try"],"description":"Tire une carte à gratter (**1000 PO** par ticket). Très petite chance de jackpot **énorme**. Si tu ne tombes pas dessus, tes 1000 PO partent dans le pot.","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":3},{"trigger":"!give","aliases":["!donner","!givePoints","!pointsGive","!transferPoints","!pointsTransfer"],"description":"Donne des PO à un viewer : `!give @pseudo X`. **20% de frais** sont prélevés.","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":4},{"trigger":"!classement","aliases":["!top","!pointsLeaderboard","!leaderboardPoints"],"description":"Le classement des viewers les plus riches en PO.","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":5},{"trigger":"!coffre","aliases":[],"description":"Comment réclamer ton coffre quotidien via les Points de Chaîne.","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":6},{"trigger":"!gagner","aliases":["!gagne","!gagné"],"description":"Toutes les façons de gagner des PO (auto, giveaway 30min, coffre, sub bonus).","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":7},{"trigger":"!plus","aliases":[],"description":"Explication du Plus Program Twitch et des paliers Gatés (T1=1pt, T2=2pts, T3=6pts, à 100/100 pts les revenus passent de 50% à 60% sur les subs).","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":8},{"trigger":"!duel","aliases":[],"description":"Défie un viewer en duel pour ses PO : `!duel @pseudo`. Le perdant pleure, le gagnant rigole.","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":9},{"trigger":"!accept","aliases":[],"description":"Accepte un duel envoyé par quelqu'un : `!accept @pseudo` (celui qui t'a défié).","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":10},{"trigger":"!baston","aliases":["!enterRumble","!fight","!enter"],"description":"Rejoins le Rumble en cours. Mise **1000 PO**, winner takes all.","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":11},{"trigger":"!wheel","aliases":[],"description":"**Coûte 10 000 PO** — lance la roue Magyk pour toi (cases 5K, IMPOTS, ON DOUBLE, JACKPOT 100K...). Gain ou perte selon la case.","permission":"public","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":12},{"trigger":"!roue","aliases":["!r","!rou","!roux"],"description":"Lance la roue Magyk manuellement (cases 5K, IMPOTS, ON DOUBLE, JACKPOT 100K...).","permission":"mod","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":20},{"trigger":"!ap","aliases":["!addpo","!addPoints","!pointsAdd"],"description":"Ajoute des PO à un viewer : `!ap @pseudo X`.","permission":"mod","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":21},{"trigger":"!apall","aliases":["!apap","!addToAllPresent","!addPointsToAllPresent","!addPointsToPresent","!addToViewers","!addPointsToViewers"],"description":"Ajoute des PO à tous les viewers présents.","permission":"mod","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":22},{"trigger":"!rp","aliases":["!removePoints","!pointsRemove"],"description":"Retire des PO à un viewer : `!rp @pseudo X`.","permission":"mod","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":23},{"trigger":"!addToAllUsers","aliases":["!addPointsToAllUsers"],"description":"Ajoute des PO à TOUS les viewers en base, pas juste les présents.","permission":"mod","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":24},{"trigger":"!rumble","aliases":[],"description":"Lance un Rumble. Tout le monde rejoint avec `!baston`.","permission":"mod","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":25},{"trigger":"!multiplyAllUsersPoints","aliases":[],"description":"Multiplie les PO de tout le monde par X. Bouton nucléaire de l'économie.","permission":"streamer","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":30},{"trigger":"!collectTaxes","aliases":["!taxesCollect","!taxCollection"],"description":"Prélève un % des PO de tous les viewers.","permission":"streamer","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":31},{"trigger":"!happyhour","aliases":["!pointsHappyHour"],"description":"Active la happy hour PO (gain x2 ou x3 pendant un temps limité).","permission":"streamer","category":"PO_JEUX","categoryLabel":"PO & Jeux","categoryEmoji":"💰","categoryOrder":1,"popularity":32},{"trigger":"!payday","aliases":[],"description":"Tape pour savoir si tu es éligible cette semaine, ta position, et comment monter dans le classement.","permission":"public","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":1},{"trigger":"!stat","aliases":[],"description":"Affiche tes stats détaillées : messages, watchtime, score, rang. Utilise `!stat @pseudo` pour quelqu'un d'autre.","permission":"public","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":2},{"trigger":"!rang","aliases":[],"description":"Alias de `!stat`.","permission":"public","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":3},{"trigger":"!status","aliases":[],"description":"Affiche le statut Twitch d'un viewer (Sub T1/T2/T3, VIP, Follower) : `!status @pseudo`.","permission":"public","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":4},{"trigger":"!raffle","aliases":["!enter","!join"],"description":"Achète tes tickets pour la tombola hebdo (**1000 PO le ticket**). `!raffle 5` = 5 tickets. ⚠️ **Si tu tapes juste `!raffle` sans nombre, ça achète automatiquement le MAX selon ton solde et ton rang.** Tirage chaque vendredi pour 20€ de carte cadeau.","permission":"public","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":5},{"trigger":"!giveaway","aliases":["!raffleInfo","!giveawayInfo"],"description":"Infos sur la tombola en cours : prix, tickets vendus, jusqu'à quand.","permission":"public","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":6},{"trigger":"!vipCheck","aliases":["!checkVip"],"description":"Vérifie quand expire le VIP de quelqu'un.","permission":"public","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":7},{"trigger":"!pickWinner","aliases":["!giveawayPickWinner","!pickWinnerGiveaway","!giveawayPick","!pickGiveaway"],"description":"Tire le gagnant de la tombola.","permission":"mod","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":20},{"trigger":"!lockGiveaway","aliases":["!giveawayLock"],"description":"Verrouille les inscriptions tombola.","permission":"mod","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":21},{"trigger":"!unlockGiveaway","aliases":["!giveawayUnlock"],"description":"Déverrouille les inscriptions tombola.","permission":"mod","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":22},{"trigger":"!vipAdd","aliases":["!addVip"],"description":"Donne un VIP temporaire : `!vipAdd @pseudo 1d/1w/1m`.","permission":"mod","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":23},{"trigger":"!vipRemove","aliases":["!removeVip"],"description":"Retire le VIP temporaire d'un viewer.","permission":"mod","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":24},{"trigger":"!magykpay","aliases":[],"description":"Génère le classement PAYDAY de la semaine.","permission":"streamer","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":30},{"trigger":"!resetweek","aliases":[],"description":"Reset les stats hebdo, démarre une nouvelle semaine.","permission":"streamer","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":31},{"trigger":"!fixgift","aliases":[],"description":"Re-flag manuellement un viewer comme gifter de la semaine.","permission":"streamer","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":32},{"trigger":"!createGiveaway","aliases":["!startGiveaway","!giveawayCreate","!giveawayStart"],"description":"Crée une nouvelle tombola.","permission":"streamer","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":33},{"trigger":"!endGiveaway","aliases":["!giveawayEnd"],"description":"Termine la tombola après tirage.","permission":"streamer","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":34},{"trigger":"!cancelGiveaway","aliases":["!cancleGiveaway","!giveawayCancel","!giveawayCancle"],"description":"Annule la tombola en cours sans tirage.","permission":"streamer","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":35},{"trigger":"!clearGiveaway","aliases":["!giveawayClear"],"description":"Reset complet de la tombola.","permission":"streamer","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":36},{"trigger":"!refreshVip","aliases":["!vipRefresh"],"description":"Actualise la liste VIP, retire ceux dont la date a expiré.","permission":"streamer","category":"PAYDAY_TOMBOLA","categoryLabel":"PAYDAY & Tombola","categoryEmoji":"💸","categoryOrder":2,"popularity":37},{"trigger":"!sr","aliases":["!music"],"description":"Demande une chanson Spotify : `!sr Eminem - Lose Yourself`.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":1},{"trigger":"!song","aliases":["!currentSong","!songName"],"description":"Affiche la chanson en cours.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":2},{"trigger":"!queue","aliases":["!queuedSongs"],"description":"Liste les prochaines chansons dans la file.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":3},{"trigger":"!myQueue","aliases":["!myRequests","!queuePos","!queuePositions"],"description":"Tes propres requêtes dans la file.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":4},{"trigger":"!voteskip","aliases":["!next"],"description":"Vote pour skip la chanson actuelle.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":5},{"trigger":"!wrongsong","aliases":[],"description":"Signale au streamer que c'est la mauvaise chanson.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":6},{"trigger":"!last","aliases":["!lastSong","!lastSongName"],"description":"La chanson juste avant celle en cours.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":7},{"trigger":"!songLink","aliases":["!currentSongLink"],"description":"Lien Spotify de la chanson en cours.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":8},{"trigger":"!like","aliases":[],"description":"Like la chanson en cours pour la garder dans tes likes Spotify.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":9},{"trigger":"!unlike","aliases":[],"description":"Retire le like de la chanson en cours.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":10},{"trigger":"!likes","aliases":[],"description":"Affiche tes chansons likées.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":11},{"trigger":"!playlist","aliases":["!currentPlaylist"],"description":"Quelle playlist Spotify est en cours.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":12},{"trigger":"!playlists","aliases":["!getPlaylists"],"description":"Liste toutes les playlists disponibles.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":13},{"trigger":"!devices","aliases":["!deviceList"],"description":"Affiche les devices Spotify dispo.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":14},{"trigger":"!requests","aliases":["!allRequests","!getRequests","!getAllRequests"],"description":"Liste toutes les requêtes en attente.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":15},{"trigger":"!myTopSongs","aliases":["!topSongsUser"],"description":"Tes chansons les plus demandées sur la chaîne.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":16},{"trigger":"!myTopArtists","aliases":["!topArtistsUser"],"description":"Tes artistes les plus demandés.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":17},{"trigger":"!topSongs","aliases":[],"description":"Top chansons de toute la communauté.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":18},{"trigger":"!topArtists","aliases":[],"description":"Top artistes de toute la communauté.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":19},{"trigger":"!broadcasterTopTracks","aliases":["!broadcasterTopSongs"],"description":"Les chansons que MagykTV écoute le plus.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":20},{"trigger":"!broadcasterTopArtists","aliases":[],"description":"Les artistes que MagykTV écoute le plus.","permission":"public","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":21},{"trigger":"!skip","aliases":["!skipSong","!nextSong"],"description":"Skip la chanson en cours.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":30},{"trigger":"!play","aliases":["!playSong","!continue"],"description":"Reprend la lecture.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":31},{"trigger":"!pause","aliases":["!stop","!pauseSong","!stopSong"],"description":"Met en pause.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":32},{"trigger":"!back","aliases":["!previous","!previousSong"],"description":"Revient à la chanson précédente.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":33},{"trigger":"!restart","aliases":["!restartSong","!restartCurrentSong","!replay","!replaySong"],"description":"Redémarre la chanson en cours.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":34},{"trigger":"!vol","aliases":["!volume","!songVolume"],"description":"Change le volume Spotify.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":35},{"trigger":"!changeDevice","aliases":["!setDevice"],"description":"Change le device de lecture.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":36},{"trigger":"!playPlaylist","aliases":["!setPlaylist","!changePlaylist"],"description":"Change de playlist.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":37},{"trigger":"!remove","aliases":["!removeFromQueue","!removeSong","!deleteSong","!deleteSongFromQueue"],"description":"Retire une chanson de la file.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":38},{"trigger":"!addSong","aliases":["!add","!saveSong"],"description":"Ajoute la chanson en cours dans une playlist.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":39},{"trigger":"!addSongToPlaylistFromInput","aliases":[],"description":"Ajoute une chanson à une playlist depuis input chat.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":40},{"trigger":"!addToLikedSongs","aliases":["!addLike","!likeAdd"],"description":"Ajoute la chanson en cours aux likes du compte streamer.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":41},{"trigger":"!bannedSongs","aliases":["!bannedSongList","!excludedSongs","!excludedSondList"],"description":"Liste des chansons bannies.","permission":"mod","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":42},{"trigger":"!banSong","aliases":["!excludeSong","!ban"],"description":"Bannit la chanson en cours (ne sera plus jamais jouée).","permission":"streamer","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":50},{"trigger":"!unbanSong","aliases":["!includeSong"],"description":"Débannit une chanson.","permission":"streamer","category":"MUSIQUE","categoryLabel":"Musique","categoryEmoji":"🎵","categoryOrder":3,"popularity":51},{"trigger":"!tape","aliases":["!ko","!throneholderPoints","!thPoints"],"description":"Tape sur le Boss du Stream. Plus tu fais de dégâts, plus tu as de chances de devenir le prochain Boss quand il tombe.","permission":"public","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":1},{"trigger":"!throneholderStats","aliases":["!thStats"],"description":"Stats du Boss actuel : ses HP, qui le tape, depuis quand.","permission":"public","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":2},{"trigger":"!topboss","aliases":["!hallofboss","!throneholderLeaderboard","!thLeaderboard"],"description":"Hall of Boss — historique des anciens Boss du Stream.","permission":"public","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":3},{"trigger":"!boss","aliases":[],"description":"Lance une prédiction : Magyk va-t-il down le boss raid ?","permission":"vip","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":10},{"trigger":"!dps","aliases":[],"description":"Lance une prédiction : dans quelle tranche DPS Magyk va finir ?","permission":"vip","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":11},{"trigger":"!loot","aliases":["!bis","!chance"],"description":"Lance une prédiction : Magyk a de la chance ou pas sur le loot ?","permission":"vip","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":12},{"trigger":"!mort","aliases":["!dead"],"description":"Lance une prédiction : Magyk vit ou meurt ce donjon/boss ?","permission":"vip","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":13},{"trigger":"!mount","aliases":["!monture"],"description":"Lance une prédiction : la mount va-t-elle drop ?","permission":"vip","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":14},{"trigger":"!dj","aliases":["!donjon"],"description":"Lance une prédiction : clé mythique timée ou gros fail ?","permission":"vip","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":15},{"trigger":"!pvp","aliases":["!arene","!2v2"],"description":"Lance une prédiction : Magyk va-t-il win cette arène ?","permission":"vip","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":16},{"trigger":"!atk","aliases":["!dmg","!kick","!damageThroneholder","!damageTh"],"description":"Force damage le Boss manuellement.","permission":"streamer","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":20},{"trigger":"!heal","aliases":["!healTh","!healThroneholder"],"description":"Heal le Boss manuellement.","permission":"streamer","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":21},{"trigger":"!setboss","aliases":["!setTh","!setThroneholder"],"description":"Force un nouveau Boss du Stream.","permission":"streamer","category":"WOW_EVENTS","categoryLabel":"WoW & Événements","categoryEmoji":"🎮","categoryOrder":4,"popularity":22},{"trigger":"!flipcoin","aliases":[],"description":"Pile ou face.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":1},{"trigger":"!sacrifice","aliases":[],"description":"Sacrifie quelqu'un au RNG. Mais TOI le sacrificateur, tu te fais timeout 30 secondes 💀.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":2},{"trigger":"!russe","aliases":["!russianroulette"],"description":"**1 chance sur 6 d'être banni 10 minutes** du chat 🔫.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":3},{"trigger":"!lurk","aliases":["!afk"],"description":"Mode lurk — tu pars en arrière-plan, on te ping pas. Ton watchtime continue.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":10},{"trigger":"!retour","aliases":["!back","!unlurk"],"description":"Tu sors du mode lurk, retour actif. (Auto après 3 messages.)","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":11},{"trigger":"!lurkers","aliases":["!currentLurkers"],"description":"Voir qui est en mode lurk actuellement.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":12},{"trigger":"!lurkStats","aliases":["!myLurks"],"description":"Tes stats de lurk personnelles.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":13},{"trigger":"!topLurkers","aliases":["!lurkLeaderboard","!leaderboardLurk"],"description":"Classement des plus gros lurkers.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":14},{"trigger":"!hours","aliases":["!wt","!watchtime"],"description":"Ton temps de présence sur la chaîne.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":20},{"trigger":"!tophours","aliases":["!watchtimeLeaderboard","!wtLeaderboard","!leaderboardWatchtime","!leaderboardWt"],"description":"Classement des viewers ayant le plus de watchtime.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":21},{"trigger":"!accountage","aliases":[],"description":"L'âge de ton compte Twitch.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":30},{"trigger":"!followage","aliases":[],"description":"Depuis quand tu suis MagykTV.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":31},{"trigger":"!time","aliases":[],"description":"L'heure actuelle (Montréal).","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":32},{"trigger":"!uptime","aliases":[],"description":"Depuis combien de temps le stream est en ligne.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":33},{"trigger":"!clip","aliases":[],"description":"Crée un clip Twitch instantané.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":34},{"trigger":"!freeze","aliases":["!freez","!freezcold"],"description":"Commande VIP à vie de **Freezcold**.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":40},{"trigger":"!tesoree","aliases":["!tesore","!precieux","!precieu"],"description":"Commande VIP à vie de **Tesoree**.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":41},{"trigger":"!swift","aliases":["!pedia","!zulian","!invincible"],"description":"Commande VIP à vie de **Swift**.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":42},{"trigger":"!dadou","aliases":["!86","!dadoudadou"],"description":"Commande VIP à vie de **Dadoudadou_**.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":43},{"trigger":"!footrix","aliases":[],"description":"Commande VIP à vie de **Footrix**.","permission":"public","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":44},{"trigger":"!ed","aliases":[],"description":"Lance Emotional Damage 💀.","permission":"vip","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":50},{"trigger":"!bouh","aliases":["!nul"],"description":"Joue 2 sons d'huée en même temps 👎.","permission":"vip","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":51},{"trigger":"!miaou","aliases":["!cry"],"description":"Joue le son d'un chat qui pleure 😿.","permission":"vip","category":"FUN_SOCIAL","categoryLabel":"Fun & Social","categoryEmoji":"🎭","categoryOrder":5,"popularity":52},{"trigger":"!discord","aliases":["!didi"],"description":"Le Discord = +PO + annonces + giveaways exclusifs. T'attends quoi ?","permission":"public","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":1},{"trigger":"!horaire","aliases":["!schedule","!planning","!horaires","!when"],"description":"Affiche le planning de stream de la semaine.","permission":"public","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":2},{"trigger":"!guilde","aliases":["!guild","!guide","!guildee"],"description":"Infos sur la guilde WoW La Magyk Family.","permission":"public","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":3},{"trigger":"!about","aliases":["!propos","!apropos"],"description":"Qui est MagykTV — présentation du streamer.","permission":"public","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":4},{"trigger":"!spotify","aliases":["!musique"],"description":"Récap de toutes les commandes Spotify dispo (`!sr`, `!song`, `!queue`, `!skip`, etc.).","permission":"public","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":5},{"trigger":"!carte","aliases":["!cartes"],"description":"Info sur la carte cadeau hebdo de **20€** (Amazon, Carrefour, Bnet...).","permission":"public","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":6},{"trigger":"!tiers","aliases":["!tier","!gate","!gates","!gatés","!gaté","!sub","!subs"],"description":"Info sur les tiers de sub (T1/T2/T3) et les Gatés.","permission":"public","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":7},{"trigger":"!end","aliases":["!fin"],"description":"Affiche le récap de fin de stream (Stream Receipt).","permission":"mod","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":20},{"trigger":"!ecran","aliases":["!screen","!écran"],"description":"Bascule la scène OBS en cas de full caméra.","permission":"mod","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":21},{"trigger":"!setgame","aliases":[],"description":"Change la catégorie du stream.","permission":"streamer","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":30},{"trigger":"!settitle","aliases":[],"description":"Change le titre du stream.","permission":"streamer","category":"INFOS","categoryLabel":"Infos Chaîne","categoryEmoji":"ℹ️","categoryOrder":6,"popularity":31}];
+const VIEW_MODE = "public";
+
+const PERM_LABELS = {
+  public: "Public",
+  vip: "VIP+",
+  mod: "Mod",
+  streamer: "Streamer"
+};
+
+let activeCategory = "all";
+let searchQuery = "";
+
+function init() {
+  // Filter by view mode
+  const visibleCommands = COMMANDS.filter(c => {
+    if (VIEW_MODE === "mods") return true;
+    return c.permission === "public" || c.permission === "vip";
+  });
+
+  document.getElementById('stat-total').textContent = visibleCommands.length;
+  const cats = new Set(visibleCommands.map(c => c.category));
+  document.getElementById('stat-cats').textContent = cats.size;
+
+  renderPills(visibleCommands);
+  renderContent(visibleCommands);
+
+  document.getElementById('search').addEventListener('input', (e) => {
+    searchQuery = e.target.value.toLowerCase().trim();
+    renderContent(visibleCommands);
+  });
+}
+
+function renderPills(visibleCommands) {
+  const pillsEl = document.getElementById('pills');
+  pillsEl.innerHTML = '';
+
+  const cats = {};
+  visibleCommands.forEach(c => {
+    if (!cats[c.category]) {
+      cats[c.category] = {
+        emoji: c.categoryEmoji,
+        label: c.categoryLabel,
+        order: c.categoryOrder,
+        count: 0
+      };
+    }
+    cats[c.category].count++;
+  });
+
+  const allBtn = document.createElement('button');
+  allBtn.className = 'pill active';
+  allBtn.dataset.cat = 'all';
+  allBtn.innerHTML = `<span>Toutes</span> <span class="count">${visibleCommands.length}</span>`;
+  pillsEl.appendChild(allBtn);
+
+  Object.entries(cats).sort((a,b) => a[1].order - b[1].order).forEach(([id, data]) => {
+    const btn = document.createElement('button');
+    btn.className = 'pill';
+    btn.dataset.cat = id;
+    btn.innerHTML = `<span>${data.emoji}</span> <span>${data.label}</span> <span class="count">${data.count}</span>`;
+    pillsEl.appendChild(btn);
+  });
+
+  pillsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.cat;
+    renderContent(visibleCommands);
+  });
+}
+
+function renderContent(visibleCommands) {
+  const container = document.getElementById('categories-container');
+  const noResults = document.getElementById('no-results');
+  const info = document.getElementById('results-info');
+
+  let filtered = visibleCommands;
+
+  if (activeCategory !== 'all') {
+    filtered = filtered.filter(c => c.category === activeCategory);
+  }
+
+  if (searchQuery) {
+    filtered = filtered.filter(c =>
+      c.trigger.toLowerCase().includes(searchQuery) ||
+      (c.aliases || []).some(a => a.toLowerCase().includes(searchQuery)) ||
+      (c.description || '').toLowerCase().includes(searchQuery)
+    );
+  }
+
+  if (filtered.length === 0) {
+    container.innerHTML = '';
+    noResults.style.display = 'block';
+    info.innerHTML = '';
+    return;
+  }
+
+  noResults.style.display = 'none';
+
+  if (searchQuery || activeCategory !== 'all') {
+    info.innerHTML = `<strong>${filtered.length}</strong> sort${filtered.length > 1 ? 's' : ''} ${filtered.length !== visibleCommands.length ? `sur <strong>${visibleCommands.length}</strong>` : ''}`;
+  } else {
+    info.innerHTML = `<strong>${visibleCommands.length}</strong> sorts au total`;
+  }
+
+  // Group by category, sort by popularity
+  const grouped = {};
+  filtered.forEach(c => {
+    if (!grouped[c.category]) grouped[c.category] = { meta: { emoji: c.categoryEmoji, label: c.categoryLabel, order: c.categoryOrder }, cmds: [] };
+    grouped[c.category].cmds.push(c);
+  });
+
+  // Sort categories by order, sort cmds by popularity
+  const sortedCats = Object.entries(grouped).sort((a, b) => a[1].meta.order - b[1].meta.order);
+
+  container.innerHTML = sortedCats.map(([catId, catData]) => {
+    catData.cmds.sort((a, b) => a.popularity - b.popularity);
+    return `
+      <section class="category-section">
+        <div class="category-header">
+          <span class="category-emoji">${catData.meta.emoji}</span>
+          <h2 class="category-label">${escapeHtml(catData.meta.label)}</h2>
+          <span class="category-count">${catData.cmds.length} commandes</span>
+        </div>
+        <div class="grid">
+          ${catData.cmds.map(c => renderCard(c)).join('')}
+        </div>
+      </section>
+    `;
+  }).join('');
+}
+
+function renderCard(c) {
+  const aliasesHTML = c.aliases && c.aliases.length > 0
+    ? `<div class="cmd-aliases">${c.aliases.map(a => `<span class="cmd-alias">${escapeHtml(a)}</span>`).join('')}</div>`
+    : '';
+
+  const desc = formatDescription(c.description || '');
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div class="cmd-trigger">${escapeHtml(c.trigger)}</div>
+        <span class="cmd-perm perm-${c.permission}">${PERM_LABELS[c.permission]}</span>
+      </div>
+      <div class="cmd-description">${desc}</div>
+      ${aliasesHTML}
+    </div>
+  `;
+}
+
+function formatDescription(s) {
+  if (!s) return '';
+  // Escape first
+  let safe = escapeHtml(s);
+  // Then convert markdown-like syntax
+  safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+  return safe;
+}
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  const div = document.createElement('div');
+  div.textContent = String(s);
+  return div.innerHTML;
+}
+
+init();
+</script>
+
+</body>
+</html>

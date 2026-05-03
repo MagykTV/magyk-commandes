@@ -1,0 +1,1639 @@
+[
+  {
+    "trigger": "!po",
+    "aliases": [
+      "!points",
+      "!solde",
+      "!fric",
+      "!denier",
+      "!deniers"
+    ],
+    "description": "Affiche ton solde de PO actuel.",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 1
+  },
+  {
+    "trigger": "!gamble",
+    "aliases": [
+      "!roulette"
+    ],
+    "description": "Mise tes PO et tente le coup. Tu gagnes ou tu perds. **Pas de max** — vise le tout pour le tout avec `!gamble all`.",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 2
+  },
+  {
+    "trigger": "!gratte",
+    "aliases": [
+      "!scratchCard",
+      "!buyScratchCards",
+      "!try"
+    ],
+    "description": "Tire une carte à gratter (**1000 PO** par ticket). Très petite chance de jackpot **énorme**. Si tu ne tombes pas dessus, tes 1000 PO partent dans le pot.",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 3
+  },
+  {
+    "trigger": "!give",
+    "aliases": [
+      "!donner",
+      "!givePoints",
+      "!pointsGive",
+      "!transferPoints",
+      "!pointsTransfer"
+    ],
+    "description": "Donne des PO à un viewer : `!give @pseudo X`. **20% de frais** sont prélevés.",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 4
+  },
+  {
+    "trigger": "!classement",
+    "aliases": [
+      "!top",
+      "!pointsLeaderboard",
+      "!leaderboardPoints"
+    ],
+    "description": "Le classement des viewers les plus riches en PO.",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 5
+  },
+  {
+    "trigger": "!coffre",
+    "aliases": [],
+    "description": "Comment réclamer ton coffre quotidien via les Points de Chaîne.",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 6
+  },
+  {
+    "trigger": "!gagner",
+    "aliases": [
+      "!gagne",
+      "!gagné"
+    ],
+    "description": "Toutes les façons de gagner des PO (auto, giveaway 30min, coffre, sub bonus).",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 7
+  },
+  {
+    "trigger": "!plus",
+    "aliases": [],
+    "description": "Explication du Plus Program Twitch et des paliers Gatés (T1=1pt, T2=2pts, T3=6pts, à 100/100 pts les revenus passent de 50% à 60% sur les subs).",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 8
+  },
+  {
+    "trigger": "!duel",
+    "aliases": [],
+    "description": "Défie un viewer en duel pour ses PO : `!duel @pseudo`. Le perdant pleure, le gagnant rigole.",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 9
+  },
+  {
+    "trigger": "!accept",
+    "aliases": [],
+    "description": "Accepte un duel envoyé par quelqu'un : `!accept @pseudo` (celui qui t'a défié).",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 10
+  },
+  {
+    "trigger": "!baston",
+    "aliases": [
+      "!enterRumble",
+      "!fight",
+      "!enter"
+    ],
+    "description": "Rejoins le Rumble en cours. Mise **1000 PO**, winner takes all.",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 11
+  },
+  {
+    "trigger": "!wheel",
+    "aliases": [],
+    "description": "**Coûte 10 000 PO** — lance la roue Magyk pour toi (cases 5K, IMPOTS, ON DOUBLE, JACKPOT 100K...). Gain ou perte selon la case.",
+    "permission": "public",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 12
+  },
+  {
+    "trigger": "!roue",
+    "aliases": [
+      "!r",
+      "!rou",
+      "!roux"
+    ],
+    "description": "Lance la roue Magyk manuellement (cases 5K, IMPOTS, ON DOUBLE, JACKPOT 100K...).",
+    "permission": "mod",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 20
+  },
+  {
+    "trigger": "!ap",
+    "aliases": [
+      "!addpo",
+      "!addPoints",
+      "!pointsAdd"
+    ],
+    "description": "Ajoute des PO à un viewer : `!ap @pseudo X`.",
+    "permission": "mod",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 21
+  },
+  {
+    "trigger": "!apall",
+    "aliases": [
+      "!apap",
+      "!addToAllPresent",
+      "!addPointsToAllPresent",
+      "!addPointsToPresent",
+      "!addToViewers",
+      "!addPointsToViewers"
+    ],
+    "description": "Ajoute des PO à tous les viewers présents.",
+    "permission": "mod",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 22
+  },
+  {
+    "trigger": "!rp",
+    "aliases": [
+      "!removePoints",
+      "!pointsRemove"
+    ],
+    "description": "Retire des PO à un viewer : `!rp @pseudo X`.",
+    "permission": "mod",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 23
+  },
+  {
+    "trigger": "!addToAllUsers",
+    "aliases": [
+      "!addPointsToAllUsers"
+    ],
+    "description": "Ajoute des PO à TOUS les viewers en base, pas juste les présents.",
+    "permission": "mod",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 24
+  },
+  {
+    "trigger": "!rumble",
+    "aliases": [],
+    "description": "Lance un Rumble. Tout le monde rejoint avec `!baston`.",
+    "permission": "mod",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 25
+  },
+  {
+    "trigger": "!multiplyAllUsersPoints",
+    "aliases": [],
+    "description": "Multiplie les PO de tout le monde par X. Bouton nucléaire de l'économie.",
+    "permission": "streamer",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 30
+  },
+  {
+    "trigger": "!collectTaxes",
+    "aliases": [
+      "!taxesCollect",
+      "!taxCollection"
+    ],
+    "description": "Prélève un % des PO de tous les viewers.",
+    "permission": "streamer",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 31
+  },
+  {
+    "trigger": "!happyhour",
+    "aliases": [
+      "!pointsHappyHour"
+    ],
+    "description": "Active la happy hour PO (gain x2 ou x3 pendant un temps limité).",
+    "permission": "streamer",
+    "category": "PO_JEUX",
+    "categoryLabel": "PO & Jeux",
+    "categoryEmoji": "💰",
+    "categoryOrder": 1,
+    "popularity": 32
+  },
+  {
+    "trigger": "!payday",
+    "aliases": [],
+    "description": "Tape pour savoir si tu es éligible cette semaine, ta position, et comment monter dans le classement.",
+    "permission": "public",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 1
+  },
+  {
+    "trigger": "!stat",
+    "aliases": [],
+    "description": "Affiche tes stats détaillées : messages, watchtime, score, rang. Utilise `!stat @pseudo` pour quelqu'un d'autre.",
+    "permission": "public",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 2
+  },
+  {
+    "trigger": "!rang",
+    "aliases": [],
+    "description": "Alias de `!stat`.",
+    "permission": "public",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 3
+  },
+  {
+    "trigger": "!status",
+    "aliases": [],
+    "description": "Affiche le statut Twitch d'un viewer (Sub T1/T2/T3, VIP, Follower) : `!status @pseudo`.",
+    "permission": "public",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 4
+  },
+  {
+    "trigger": "!raffle",
+    "aliases": [
+      "!enter",
+      "!join"
+    ],
+    "description": "Achète tes tickets pour la tombola hebdo (**1000 PO le ticket**). `!raffle 5` = 5 tickets. ⚠️ **Si tu tapes juste `!raffle` sans nombre, ça achète automatiquement le MAX selon ton solde et ton rang.** Tirage chaque vendredi pour 20€ de carte cadeau.",
+    "permission": "public",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 5
+  },
+  {
+    "trigger": "!giveaway",
+    "aliases": [
+      "!raffleInfo",
+      "!giveawayInfo"
+    ],
+    "description": "Infos sur la tombola en cours : prix, tickets vendus, jusqu'à quand.",
+    "permission": "public",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 6
+  },
+  {
+    "trigger": "!vipCheck",
+    "aliases": [
+      "!checkVip"
+    ],
+    "description": "Vérifie quand expire le VIP de quelqu'un.",
+    "permission": "public",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 7
+  },
+  {
+    "trigger": "!pickWinner",
+    "aliases": [
+      "!giveawayPickWinner",
+      "!pickWinnerGiveaway",
+      "!giveawayPick",
+      "!pickGiveaway"
+    ],
+    "description": "Tire le gagnant de la tombola.",
+    "permission": "mod",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 20
+  },
+  {
+    "trigger": "!lockGiveaway",
+    "aliases": [
+      "!giveawayLock"
+    ],
+    "description": "Verrouille les inscriptions tombola.",
+    "permission": "mod",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 21
+  },
+  {
+    "trigger": "!unlockGiveaway",
+    "aliases": [
+      "!giveawayUnlock"
+    ],
+    "description": "Déverrouille les inscriptions tombola.",
+    "permission": "mod",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 22
+  },
+  {
+    "trigger": "!vipAdd",
+    "aliases": [
+      "!addVip"
+    ],
+    "description": "Donne un VIP temporaire : `!vipAdd @pseudo 1d/1w/1m`.",
+    "permission": "mod",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 23
+  },
+  {
+    "trigger": "!vipRemove",
+    "aliases": [
+      "!removeVip"
+    ],
+    "description": "Retire le VIP temporaire d'un viewer.",
+    "permission": "mod",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 24
+  },
+  {
+    "trigger": "!magykpay",
+    "aliases": [],
+    "description": "Génère le classement PAYDAY de la semaine.",
+    "permission": "streamer",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 30
+  },
+  {
+    "trigger": "!resetweek",
+    "aliases": [],
+    "description": "Reset les stats hebdo, démarre une nouvelle semaine.",
+    "permission": "streamer",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 31
+  },
+  {
+    "trigger": "!fixgift",
+    "aliases": [],
+    "description": "Re-flag manuellement un viewer comme gifter de la semaine.",
+    "permission": "streamer",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 32
+  },
+  {
+    "trigger": "!createGiveaway",
+    "aliases": [
+      "!startGiveaway",
+      "!giveawayCreate",
+      "!giveawayStart"
+    ],
+    "description": "Crée une nouvelle tombola.",
+    "permission": "streamer",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 33
+  },
+  {
+    "trigger": "!endGiveaway",
+    "aliases": [
+      "!giveawayEnd"
+    ],
+    "description": "Termine la tombola après tirage.",
+    "permission": "streamer",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 34
+  },
+  {
+    "trigger": "!cancelGiveaway",
+    "aliases": [
+      "!cancleGiveaway",
+      "!giveawayCancel",
+      "!giveawayCancle"
+    ],
+    "description": "Annule la tombola en cours sans tirage.",
+    "permission": "streamer",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 35
+  },
+  {
+    "trigger": "!clearGiveaway",
+    "aliases": [
+      "!giveawayClear"
+    ],
+    "description": "Reset complet de la tombola.",
+    "permission": "streamer",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 36
+  },
+  {
+    "trigger": "!refreshVip",
+    "aliases": [
+      "!vipRefresh"
+    ],
+    "description": "Actualise la liste VIP, retire ceux dont la date a expiré.",
+    "permission": "streamer",
+    "category": "PAYDAY_TOMBOLA",
+    "categoryLabel": "PAYDAY & Tombola",
+    "categoryEmoji": "💸",
+    "categoryOrder": 2,
+    "popularity": 37
+  },
+  {
+    "trigger": "!sr",
+    "aliases": [
+      "!music"
+    ],
+    "description": "Demande une chanson Spotify : `!sr Eminem - Lose Yourself`.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 1
+  },
+  {
+    "trigger": "!song",
+    "aliases": [
+      "!currentSong",
+      "!songName"
+    ],
+    "description": "Affiche la chanson en cours.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 2
+  },
+  {
+    "trigger": "!queue",
+    "aliases": [
+      "!queuedSongs"
+    ],
+    "description": "Liste les prochaines chansons dans la file.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 3
+  },
+  {
+    "trigger": "!myQueue",
+    "aliases": [
+      "!myRequests",
+      "!queuePos",
+      "!queuePositions"
+    ],
+    "description": "Tes propres requêtes dans la file.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 4
+  },
+  {
+    "trigger": "!voteskip",
+    "aliases": [
+      "!next"
+    ],
+    "description": "Vote pour skip la chanson actuelle.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 5
+  },
+  {
+    "trigger": "!wrongsong",
+    "aliases": [],
+    "description": "Signale au streamer que c'est la mauvaise chanson.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 6
+  },
+  {
+    "trigger": "!last",
+    "aliases": [
+      "!lastSong",
+      "!lastSongName"
+    ],
+    "description": "La chanson juste avant celle en cours.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 7
+  },
+  {
+    "trigger": "!songLink",
+    "aliases": [
+      "!currentSongLink"
+    ],
+    "description": "Lien Spotify de la chanson en cours.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 8
+  },
+  {
+    "trigger": "!like",
+    "aliases": [],
+    "description": "Like la chanson en cours pour la garder dans tes likes Spotify.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 9
+  },
+  {
+    "trigger": "!unlike",
+    "aliases": [],
+    "description": "Retire le like de la chanson en cours.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 10
+  },
+  {
+    "trigger": "!likes",
+    "aliases": [],
+    "description": "Affiche tes chansons likées.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 11
+  },
+  {
+    "trigger": "!playlist",
+    "aliases": [
+      "!currentPlaylist"
+    ],
+    "description": "Quelle playlist Spotify est en cours.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 12
+  },
+  {
+    "trigger": "!playlists",
+    "aliases": [
+      "!getPlaylists"
+    ],
+    "description": "Liste toutes les playlists disponibles.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 13
+  },
+  {
+    "trigger": "!devices",
+    "aliases": [
+      "!deviceList"
+    ],
+    "description": "Affiche les devices Spotify dispo.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 14
+  },
+  {
+    "trigger": "!requests",
+    "aliases": [
+      "!allRequests",
+      "!getRequests",
+      "!getAllRequests"
+    ],
+    "description": "Liste toutes les requêtes en attente.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 15
+  },
+  {
+    "trigger": "!myTopSongs",
+    "aliases": [
+      "!topSongsUser"
+    ],
+    "description": "Tes chansons les plus demandées sur la chaîne.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 16
+  },
+  {
+    "trigger": "!myTopArtists",
+    "aliases": [
+      "!topArtistsUser"
+    ],
+    "description": "Tes artistes les plus demandés.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 17
+  },
+  {
+    "trigger": "!topSongs",
+    "aliases": [],
+    "description": "Top chansons de toute la communauté.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 18
+  },
+  {
+    "trigger": "!topArtists",
+    "aliases": [],
+    "description": "Top artistes de toute la communauté.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 19
+  },
+  {
+    "trigger": "!broadcasterTopTracks",
+    "aliases": [
+      "!broadcasterTopSongs"
+    ],
+    "description": "Les chansons que MagykTV écoute le plus.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 20
+  },
+  {
+    "trigger": "!broadcasterTopArtists",
+    "aliases": [],
+    "description": "Les artistes que MagykTV écoute le plus.",
+    "permission": "public",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 21
+  },
+  {
+    "trigger": "!skip",
+    "aliases": [
+      "!skipSong",
+      "!nextSong"
+    ],
+    "description": "Skip la chanson en cours.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 30
+  },
+  {
+    "trigger": "!play",
+    "aliases": [
+      "!playSong",
+      "!continue"
+    ],
+    "description": "Reprend la lecture.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 31
+  },
+  {
+    "trigger": "!pause",
+    "aliases": [
+      "!stop",
+      "!pauseSong",
+      "!stopSong"
+    ],
+    "description": "Met en pause.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 32
+  },
+  {
+    "trigger": "!back",
+    "aliases": [
+      "!previous",
+      "!previousSong"
+    ],
+    "description": "Revient à la chanson précédente.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 33
+  },
+  {
+    "trigger": "!restart",
+    "aliases": [
+      "!restartSong",
+      "!restartCurrentSong",
+      "!replay",
+      "!replaySong"
+    ],
+    "description": "Redémarre la chanson en cours.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 34
+  },
+  {
+    "trigger": "!vol",
+    "aliases": [
+      "!volume",
+      "!songVolume"
+    ],
+    "description": "Change le volume Spotify.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 35
+  },
+  {
+    "trigger": "!changeDevice",
+    "aliases": [
+      "!setDevice"
+    ],
+    "description": "Change le device de lecture.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 36
+  },
+  {
+    "trigger": "!playPlaylist",
+    "aliases": [
+      "!setPlaylist",
+      "!changePlaylist"
+    ],
+    "description": "Change de playlist.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 37
+  },
+  {
+    "trigger": "!remove",
+    "aliases": [
+      "!removeFromQueue",
+      "!removeSong",
+      "!deleteSong",
+      "!deleteSongFromQueue"
+    ],
+    "description": "Retire une chanson de la file.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 38
+  },
+  {
+    "trigger": "!addSong",
+    "aliases": [
+      "!add",
+      "!saveSong"
+    ],
+    "description": "Ajoute la chanson en cours dans une playlist.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 39
+  },
+  {
+    "trigger": "!addSongToPlaylistFromInput",
+    "aliases": [],
+    "description": "Ajoute une chanson à une playlist depuis input chat.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 40
+  },
+  {
+    "trigger": "!addToLikedSongs",
+    "aliases": [
+      "!addLike",
+      "!likeAdd"
+    ],
+    "description": "Ajoute la chanson en cours aux likes du compte streamer.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 41
+  },
+  {
+    "trigger": "!bannedSongs",
+    "aliases": [
+      "!bannedSongList",
+      "!excludedSongs",
+      "!excludedSondList"
+    ],
+    "description": "Liste des chansons bannies.",
+    "permission": "mod",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 42
+  },
+  {
+    "trigger": "!banSong",
+    "aliases": [
+      "!excludeSong",
+      "!ban"
+    ],
+    "description": "Bannit la chanson en cours (ne sera plus jamais jouée).",
+    "permission": "streamer",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 50
+  },
+  {
+    "trigger": "!unbanSong",
+    "aliases": [
+      "!includeSong"
+    ],
+    "description": "Débannit une chanson.",
+    "permission": "streamer",
+    "category": "MUSIQUE",
+    "categoryLabel": "Musique",
+    "categoryEmoji": "🎵",
+    "categoryOrder": 3,
+    "popularity": 51
+  },
+  {
+    "trigger": "!tape",
+    "aliases": [
+      "!ko",
+      "!throneholderPoints",
+      "!thPoints"
+    ],
+    "description": "Tape sur le Boss du Stream. Plus tu fais de dégâts, plus tu as de chances de devenir le prochain Boss quand il tombe.",
+    "permission": "public",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 1
+  },
+  {
+    "trigger": "!throneholderStats",
+    "aliases": [
+      "!thStats"
+    ],
+    "description": "Stats du Boss actuel : ses HP, qui le tape, depuis quand.",
+    "permission": "public",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 2
+  },
+  {
+    "trigger": "!topboss",
+    "aliases": [
+      "!hallofboss",
+      "!throneholderLeaderboard",
+      "!thLeaderboard"
+    ],
+    "description": "Hall of Boss — historique des anciens Boss du Stream.",
+    "permission": "public",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 3
+  },
+  {
+    "trigger": "!boss",
+    "aliases": [],
+    "description": "Lance une prédiction : Magyk va-t-il down le boss raid ?",
+    "permission": "vip",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 10
+  },
+  {
+    "trigger": "!dps",
+    "aliases": [],
+    "description": "Lance une prédiction : dans quelle tranche DPS Magyk va finir ?",
+    "permission": "vip",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 11
+  },
+  {
+    "trigger": "!loot",
+    "aliases": [
+      "!bis",
+      "!chance"
+    ],
+    "description": "Lance une prédiction : Magyk a de la chance ou pas sur le loot ?",
+    "permission": "vip",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 12
+  },
+  {
+    "trigger": "!mort",
+    "aliases": [
+      "!dead"
+    ],
+    "description": "Lance une prédiction : Magyk vit ou meurt ce donjon/boss ?",
+    "permission": "vip",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 13
+  },
+  {
+    "trigger": "!mount",
+    "aliases": [
+      "!monture"
+    ],
+    "description": "Lance une prédiction : la mount va-t-elle drop ?",
+    "permission": "vip",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 14
+  },
+  {
+    "trigger": "!dj",
+    "aliases": [
+      "!donjon"
+    ],
+    "description": "Lance une prédiction : clé mythique timée ou gros fail ?",
+    "permission": "vip",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 15
+  },
+  {
+    "trigger": "!pvp",
+    "aliases": [
+      "!arene",
+      "!2v2"
+    ],
+    "description": "Lance une prédiction : Magyk va-t-il win cette arène ?",
+    "permission": "vip",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 16
+  },
+  {
+    "trigger": "!atk",
+    "aliases": [
+      "!dmg",
+      "!kick",
+      "!damageThroneholder",
+      "!damageTh"
+    ],
+    "description": "Force damage le Boss manuellement.",
+    "permission": "streamer",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 20
+  },
+  {
+    "trigger": "!heal",
+    "aliases": [
+      "!healTh",
+      "!healThroneholder"
+    ],
+    "description": "Heal le Boss manuellement.",
+    "permission": "streamer",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 21
+  },
+  {
+    "trigger": "!setboss",
+    "aliases": [
+      "!setTh",
+      "!setThroneholder"
+    ],
+    "description": "Force un nouveau Boss du Stream.",
+    "permission": "streamer",
+    "category": "WOW_EVENTS",
+    "categoryLabel": "WoW & Événements",
+    "categoryEmoji": "🎮",
+    "categoryOrder": 4,
+    "popularity": 22
+  },
+  {
+    "trigger": "!flipcoin",
+    "aliases": [],
+    "description": "Pile ou face.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 1
+  },
+  {
+    "trigger": "!sacrifice",
+    "aliases": [],
+    "description": "Sacrifie quelqu'un au RNG. Mais TOI le sacrificateur, tu te fais timeout 30 secondes 💀.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 2
+  },
+  {
+    "trigger": "!russe",
+    "aliases": [
+      "!russianroulette"
+    ],
+    "description": "**1 chance sur 6 d'être banni 10 minutes** du chat 🔫.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 3
+  },
+  {
+    "trigger": "!lurk",
+    "aliases": [
+      "!afk"
+    ],
+    "description": "Mode lurk — tu pars en arrière-plan, on te ping pas. Ton watchtime continue.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 10
+  },
+  {
+    "trigger": "!retour",
+    "aliases": [
+      "!back",
+      "!unlurk"
+    ],
+    "description": "Tu sors du mode lurk, retour actif. (Auto après 3 messages.)",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 11
+  },
+  {
+    "trigger": "!lurkers",
+    "aliases": [
+      "!currentLurkers"
+    ],
+    "description": "Voir qui est en mode lurk actuellement.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 12
+  },
+  {
+    "trigger": "!lurkStats",
+    "aliases": [
+      "!myLurks"
+    ],
+    "description": "Tes stats de lurk personnelles.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 13
+  },
+  {
+    "trigger": "!topLurkers",
+    "aliases": [
+      "!lurkLeaderboard",
+      "!leaderboardLurk"
+    ],
+    "description": "Classement des plus gros lurkers.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 14
+  },
+  {
+    "trigger": "!hours",
+    "aliases": [
+      "!wt",
+      "!watchtime"
+    ],
+    "description": "Ton temps de présence sur la chaîne.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 20
+  },
+  {
+    "trigger": "!tophours",
+    "aliases": [
+      "!watchtimeLeaderboard",
+      "!wtLeaderboard",
+      "!leaderboardWatchtime",
+      "!leaderboardWt"
+    ],
+    "description": "Classement des viewers ayant le plus de watchtime.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 21
+  },
+  {
+    "trigger": "!accountage",
+    "aliases": [],
+    "description": "L'âge de ton compte Twitch.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 30
+  },
+  {
+    "trigger": "!followage",
+    "aliases": [],
+    "description": "Depuis quand tu suis MagykTV.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 31
+  },
+  {
+    "trigger": "!time",
+    "aliases": [],
+    "description": "L'heure actuelle (Montréal).",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 32
+  },
+  {
+    "trigger": "!uptime",
+    "aliases": [],
+    "description": "Depuis combien de temps le stream est en ligne.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 33
+  },
+  {
+    "trigger": "!clip",
+    "aliases": [],
+    "description": "Crée un clip Twitch instantané.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 34
+  },
+  {
+    "trigger": "!freeze",
+    "aliases": [
+      "!freez",
+      "!freezcold"
+    ],
+    "description": "Commande VIP à vie de **Freezcold**.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 40
+  },
+  {
+    "trigger": "!tesoree",
+    "aliases": [
+      "!tesore",
+      "!precieux",
+      "!precieu"
+    ],
+    "description": "Commande VIP à vie de **Tesoree**.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 41
+  },
+  {
+    "trigger": "!swift",
+    "aliases": [
+      "!pedia",
+      "!zulian",
+      "!invincible"
+    ],
+    "description": "Commande VIP à vie de **Swift**.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 42
+  },
+  {
+    "trigger": "!dadou",
+    "aliases": [
+      "!86",
+      "!dadoudadou"
+    ],
+    "description": "Commande VIP à vie de **Dadoudadou_**.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 43
+  },
+  {
+    "trigger": "!footrix",
+    "aliases": [],
+    "description": "Commande VIP à vie de **Footrix**.",
+    "permission": "public",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 44
+  },
+  {
+    "trigger": "!ed",
+    "aliases": [],
+    "description": "Lance Emotional Damage 💀.",
+    "permission": "vip",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 50
+  },
+  {
+    "trigger": "!bouh",
+    "aliases": [
+      "!nul"
+    ],
+    "description": "Joue 2 sons d'huée en même temps 👎.",
+    "permission": "vip",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 51
+  },
+  {
+    "trigger": "!miaou",
+    "aliases": [
+      "!cry"
+    ],
+    "description": "Joue le son d'un chat qui pleure 😿.",
+    "permission": "vip",
+    "category": "FUN_SOCIAL",
+    "categoryLabel": "Fun & Social",
+    "categoryEmoji": "🎭",
+    "categoryOrder": 5,
+    "popularity": 52
+  },
+  {
+    "trigger": "!discord",
+    "aliases": [
+      "!didi"
+    ],
+    "description": "Le Discord = +PO + annonces + giveaways exclusifs. T'attends quoi ?",
+    "permission": "public",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 1
+  },
+  {
+    "trigger": "!horaire",
+    "aliases": [
+      "!schedule",
+      "!planning",
+      "!horaires",
+      "!when"
+    ],
+    "description": "Affiche le planning de stream de la semaine.",
+    "permission": "public",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 2
+  },
+  {
+    "trigger": "!guilde",
+    "aliases": [
+      "!guild",
+      "!guide",
+      "!guildee"
+    ],
+    "description": "Infos sur la guilde WoW La Magyk Family.",
+    "permission": "public",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 3
+  },
+  {
+    "trigger": "!about",
+    "aliases": [
+      "!propos",
+      "!apropos"
+    ],
+    "description": "Qui est MagykTV — présentation du streamer.",
+    "permission": "public",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 4
+  },
+  {
+    "trigger": "!spotify",
+    "aliases": [
+      "!musique"
+    ],
+    "description": "Récap de toutes les commandes Spotify dispo (`!sr`, `!song`, `!queue`, `!skip`, etc.).",
+    "permission": "public",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 5
+  },
+  {
+    "trigger": "!carte",
+    "aliases": [
+      "!cartes"
+    ],
+    "description": "Info sur la carte cadeau hebdo de **20€** (Amazon, Carrefour, Bnet...).",
+    "permission": "public",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 6
+  },
+  {
+    "trigger": "!tiers",
+    "aliases": [
+      "!tier",
+      "!gate",
+      "!gates",
+      "!gatés",
+      "!gaté",
+      "!sub",
+      "!subs"
+    ],
+    "description": "Info sur les tiers de sub (T1/T2/T3) et les Gatés.",
+    "permission": "public",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 7
+  },
+  {
+    "trigger": "!end",
+    "aliases": [
+      "!fin"
+    ],
+    "description": "Affiche le récap de fin de stream (Stream Receipt).",
+    "permission": "mod",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 20
+  },
+  {
+    "trigger": "!ecran",
+    "aliases": [
+      "!screen",
+      "!écran"
+    ],
+    "description": "Bascule la scène OBS en cas de full caméra.",
+    "permission": "mod",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 21
+  },
+  {
+    "trigger": "!setgame",
+    "aliases": [],
+    "description": "Change la catégorie du stream.",
+    "permission": "streamer",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 30
+  },
+  {
+    "trigger": "!settitle",
+    "aliases": [],
+    "description": "Change le titre du stream.",
+    "permission": "streamer",
+    "category": "INFOS",
+    "categoryLabel": "Infos Chaîne",
+    "categoryEmoji": "ℹ️",
+    "categoryOrder": 6,
+    "popularity": 31
+  }
+]
